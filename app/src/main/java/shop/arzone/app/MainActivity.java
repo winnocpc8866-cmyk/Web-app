@@ -1,4 +1,4 @@
-package shop.arzone.app;
+package top.sadafnet.app;
 
 import android.app.Activity;
 import android.os.Bundle;
@@ -19,7 +19,7 @@ public class MainActivity extends Activity {
     private ProgressBar progressBar;
     private FrameLayout root;
     private TextView errorView;
-    private static final String HOME = "https://www.arzone.shop/";
+    private static final String HOME = "https://sadafnet.top/";
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -60,8 +60,8 @@ public class MainActivity extends Activity {
             @Override
             public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 String host = request.getUrl().getHost();
-                if (host != null && (host.equals("arzone.shop") || host.equals("www.arzone.shop")
-                        || host.endsWith(".arzone.shop"))) {
+                if (host != null && (host.equals("sadafnet.top") || host.equals("www.sadafnet.top")
+                        || host.endsWith(".sadafnet.top"))) {
                     return false;
                 }
                 return true;
