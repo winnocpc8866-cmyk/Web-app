@@ -248,13 +248,18 @@ public class MainActivity extends Activity {
         LinearLayout form=new LinearLayout(this);
         form.setPadding(dp(20),dp(8),dp(20),0);
         form.setOrientation(LinearLayout.VERTICAL);
-        EditText name=field("Profile name",old.name);
-        EditText host=field("Server IP or hostname",old.host);
-        EditText port=field("PPTP port",old.port);
-        EditText user=field("PPTP username",old.username);
-        EditText pass=field("PPTP password",old.password);
+        EditText name=field("Enter a profile name",old.name);
+        EditText host=field("Example: 203.0.113.10 or vpn.example.com",old.host);
+        EditText port=field("Default: 1723",old.port);
+        EditText user=field("Enter your MikroTik PPP username",old.username);
+        EditText pass=field("Enter your PPTP password",old.password);
+        port.setInputType(android.text.InputType.TYPE_CLASS_NUMBER);
         pass.setInputType(129);
-        form.addView(name);form.addView(host);form.addView(port);form.addView(user);form.addView(pass);
+        addLabeledField(form,"PROFILE NAME",name);
+        addLabeledField(form,"SERVER IP / HOSTNAME  (REQUIRED)",host);
+        addLabeledField(form,"PPTP PORT",port);
+        addLabeledField(form,"PPTP USERNAME  (REQUIRED)",user);
+        addLabeledField(form,"PPTP PASSWORD",pass);
         AlertDialog dialog=new AlertDialog.Builder(this).setTitle(editing?"Edit server profile":"Add server profile")
                 .setView(form).setNegativeButton("Cancel",null)
                 .setPositiveButton("Save",null).create();
@@ -272,10 +277,22 @@ public class MainActivity extends Activity {
         }));
         dialog.show();
     }
+    private void addLabeledField(LinearLayout form,String title,EditText input) {
+        TextView caption=label(title,10,Color.rgb(76,91,116),true);
+        caption.setLetterSpacing(.04f);
+        form.addView(caption,lp(-1,dp(18),0,dp(7),0,0));
+        form.addView(input,lp(-1,dp(42),0,0,0,dp(3)));
+    }
     private EditText field(String hint,String value) {
         EditText e=new EditText(this);
-        e.setSingleLine(true);e.setText(value);e.setHint(hint);e.setTextColor(TEXT);e.setHintTextColor(MUTED);
-        e.setPadding(dp(10),dp(6),dp(10),dp(6));
+        e.setSingleLine(true);
+        e.setText(value);
+        e.setHint(hint);
+        e.setTextColor(Color.rgb(25,35,52));
+        e.setHintTextColor(Color.rgb(135,146,164));
+        e.setTextSize(14);
+        e.setPadding(dp(8),dp(4),dp(8),dp(4));
+        e.setSelectAllOnFocus(false);
         return e;
     }
     private void deleteProfile() {
