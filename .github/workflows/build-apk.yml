@@ -1,8 +1,8 @@
-name: Build AR ZONE APK
+name: Build AR ZONE PPTP VPN APK
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "ar-zone-pptp-client" ]
   workflow_dispatch:
 
 permissions:
@@ -17,18 +17,15 @@ jobs:
     steps:
       - name: Checkout source
         uses: actions/checkout@v4
-
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
-
       - name: Install Android SDK packages
         shell: bash
         run: |
@@ -40,14 +37,12 @@ jobs:
           fi
           yes | "$SDKMANAGER" --licenses >/dev/null || true
           "$SDKMANAGER" "platform-tools" "platforms;android-35" "build-tools;35.0.0"
-
       - name: Build debug APK
         run: gradle --no-daemon assembleDebug
-
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AR-ZONE-debug-APK
+          name: AR-ZONE-PPTP-VPN-debug-APK
           path: app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
