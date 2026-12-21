@@ -265,15 +265,46 @@ public class MainActivity extends Activity {
                 .setPositiveButton("Save",null).create();
         dialog.setOnShowListener(x->dialog.getButton(-1).setOnClickListener(v->{
             String h=host.getText().toString().trim();
-            if(h.isEmpty() || user.getText().toString().trim().isEmpty()) {
-                Toast.makeText(this,"Server address and username are required",Toast.LENGTH_LONG).show(); return;
+            String u=user.getText().toString().trim();
+            String portText=port.getText().toString().trim();
+            if(h.isEmpty()) {
+                host.setError("Server IP or hostname is required");
+                host.requestFocus();
+                return;
             }
+            if(u.isEmpty()) {
+                user.setError("PPTP username is required");
+                user.requestFocus();
+                return;
+            }
+            String portValue=portText.isEmpty()?"1723":portText;
+            int portNumber;
+            try { portNumber=Integer.parseInt(portValue); }
+            catch(NumberFormatException ex) {
+                port.setError("Enter a valid port number");
+                port.requestFocus();
+                return;
+            }
+            if(portNumber<1 || portNumber>65535) {
+                port.setError("Port must be between 1 and 65535");
+                port.requestFocus();
+                return;
+            }
+            ArrayList<Profile> previous=new ArrayList<>(profiles);
+            int previousSelected=selected;
             Profile p=new Profile(name.getText().toString().trim().isEmpty()?"MikroTik":name.getText().toString().trim(),
-                    h,port.getText().toString().trim().isEmpty()?"1723":port.getText().toString().trim(),
-                    user.getText().toString().trim(),pass.getText().toString());
+                    h,String.valueOf(portNumber),u,pass.getText().toString());
             if(editing) profiles.set(index,p); else profiles.add(p);
             selected=editing?index:profiles.size()-1;
-            if(saveProfiles()) { refreshProfileUi(); dialog.dismiss(); }
+            if(saveProfiles()) {
+                refreshProfileUi();
+                Toast.makeText(this,"Server profile saved",Toast.LENGTH_SHORT).show();
+                dialog.dismiss();
+            } else {
+                profiles.clear();
+                profiles.addAll(previous);
+                selected=previousSelected;
+            }
         }));
         dialog.show();
     }
